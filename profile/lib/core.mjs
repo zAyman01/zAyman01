@@ -75,6 +75,12 @@ export class Card {
     return this.cls(`${kind} ${sec}s cubic-bezier(.2,.7,.3,1) ${r2(start)}s backwards`);
   }
 
+  // Returns a class attribute for ambient motion that never stops. `delay` may be negative to start part-way.
+  loop(name, frames, sec, delay) {
+    this.frames.set(name, `@keyframes ${name}{${frames}}`);
+    return this.cls(`${name} ${r2(sec)}s ${name.startsWith('sail') ? 'linear' : 'ease-in-out'} ${r2(delay)}s infinite backwards`);
+  }
+
   // Animations are shared through short class names to keep files small.
   cls(animation) {
     if (!this.classes.has(animation)) this.classes.set(animation, `k${this.classes.size.toString(36)}`);

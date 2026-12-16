@@ -4,16 +4,15 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { makeTheme } from './lib/core.mjs';
 import { loadData } from './lib/data.mjs';
-import { loadPortrait } from './lib/photo.mjs';
 import { readme } from './lib/layout.mjs';
 import * as cards from './lib/cards.mjs';
+import { download, header } from './lib/scene.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const outDir = path.join(here, 'cards');
 const config = JSON.parse(await readFile(path.join(here, 'config.json'), 'utf8'));
 const data = await loadData(here);
-const portrait = await loadPortrait(path.join(root, config.portrait));
 console.log(`render: data fetched ${data.fetchedAt}`);
 
 await mkdir(outDir, { recursive: true });
@@ -26,7 +25,7 @@ const written = [];
 async function draw(file, fn, { width, href } = {}) {
   let alt = '';
   for (const mode of ['light', 'dark']) {
-    const ctx = { config, data, portrait, mode, theme: makeTheme(config.theme[mode], mode) };
+    const ctx = { config, data, mode, theme: makeTheme(config.theme[mode], mode) };
     const svg = await fn(ctx);
     if (!alt) alt = svg.match(/<desc[^>]*>([^<]*)<\/desc>/)[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
     await writeFile(path.join(outDir, `${file}-${mode}.svg`), svg);
@@ -50,14 +49,17 @@ const projectRows = [];
 for (let i = 0; i < projects.length; i += 2) projectRows.push(projects.slice(i, i + 2));
 
 const rows = [
-  [await draw('header', cards.header, full)],
+  [await draw('header', header, full)],
   [await draw('about', cards.about, full)],
   [await draw('contributions', cards.contributions, full)],
   [await draw('log', cards.log, full)],
   [await heading('projects', 'commit counts are mine, not the whole team')],
   ...projectRows,
+  [{ ...(await draw('download', download, full)), href: `https://github.com/${config.username}/odm` }],
   [await heading('live', 'deployed and open to try')],
   await buttons('demo', config.demos, '24%', 310),
+  [await heading('break-it-fix-it', 'bugs from my vuln-project, open one to see the fix')],
+  { markdown: (await readFile(path.join(here, 'security.md'), 'utf8')).trim() },
   [await draw('rhythm', cards.rhythmCard, half), await draw('languages', cards.languages, half)],
   [await draw('timeline', cards.timeline, full)],
   [await draw('stack', cards.stack, full)],

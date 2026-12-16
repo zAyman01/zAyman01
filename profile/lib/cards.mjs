@@ -1,61 +1,12 @@
 // Every card of the profile. Each function returns the finished SVG text for one colour mode.
 // Full-width cards are shown at about 60% of their drawn size, so text below 18px is avoided.
-import { Card, r2, textWidth, truncate, wrap } from './core.mjs';
-import { icon, pixelWord } from './glyphs.mjs';
+import { Card, r2, truncate, wrap } from './core.mjs';
+import { icon } from './glyphs.mjs';
 import { fmtDate, fmtNum, languageMonths, languagePercents, level, rhythm, streaks } from './data.mjs';
 
 const cardOf = (id, width, height, ctx) => new Card({ id, width, height, mode: ctx.mode, theme: ctx.theme });
 const plural = (n, word) => `${fmtNum(n)} ${word}${n === 1 ? '' : 's'}`;
 const monthYear = (iso) => fmtDate(iso).replace(/ \d+,/, '');
-
-// Header: pixel portrait on the left, name and role on the right.
-export async function header(ctx) {
-  const { config, theme: t, portrait } = ctx;
-  const c = cardOf('header', 1280, 452, ctx);
-  const cell = 6;
-  const sq = 5.4;
-  const ox = 34;
-  const oy = 34;
-  let b = '';
-
-  // Each row is drawn as one path per colour and fades in top to bottom, like a slow print.
-  for (let y = 0; y < portrait.size; y++) {
-    const paths = new Map();
-    for (let x = 0; x < portrait.size; x++) {
-      const fill = portrait.cells[y * portrait.size + x] ?? t.empty;
-      paths.set(fill, `${paths.get(fill) ?? ''}M${ox + x * cell} ${oy + y * cell}h${sq}v${sq}h-${sq}z`);
-    }
-    b += `<g ${c.anim('fade', 0.1 + y * 0.025)}>${[...paths].map(([fill, d]) => `<path fill="${fill}" d="${d}"/>`).join('')}</g>`;
-  }
-
-  const gx = ox + portrait.size * cell + 46;
-  const { cells, cols } = pixelWord(config.name);
-  const g = Math.floor((1240 - gx) / cols);
-  const gy = 98;
-  const lit = new Set(cells.map(([x, y]) => `${x},${y}`));
-  for (let x = 0; x < cols; x++) {
-    for (let y = 0; y < 7; y++) {
-      const on = lit.has(`${x},${y}`);
-      const rect = `<rect x="${gx + x * g}" y="${gy + y * g}" width="${g - 3}" height="${g - 3}" rx="3" fill="${on ? t.strong : t.empty}"`;
-      b += on ? `${rect} ${c.anim('pop', 0.4 + x * 0.025)}/>` : `${rect}/>`;
-    }
-  }
-
-  let y = gy + 7 * g + 62;
-  for (const line of wrap(config.role, Math.floor((1240 - gx) / (25 * 0.6)), 2)) {
-    b += c.text(gx, y, line, { size: 25, weight: 700 });
-    y += 40;
-  }
-  y += 10;
-  b += icon('pin', gx - 2, y - 20, 25, t.accent) + c.text(gx + 34, y, config.location, { size: 22, fill: t.muted });
-  const atX = gx + 34 + textWidth(config.location, 22) + 40;
-  b += icon('github', atX, y - 20, 24, t.accent) + c.text(atX + 34, y, '@' + config.username, { size: 22, fill: t.muted });
-
-  return c.render(b, {
-    title: `${config.name}: ${config.role}`,
-    desc: `Pixel portrait of ${config.name} in sunglasses and a navy half-zip. ${config.role}, based in ${config.location}.`,
-  });
-}
 
 // About: short key and value lines.
 export async function about(ctx) {
@@ -69,44 +20,31 @@ export async function about(ctx) {
   return c.render(b, { title: 'About', desc: config.about.map((it) => `${it.key}: ${it.text}`).join('. ') + '.' });
 }
 
-// Contributions: the last year as a calendar, with the longest streak outlined, and the totals under it.
+// Contributions: a bar per month since the account was created, with the totals under it.
 export async function contributions(ctx) {
   const { data, theme: t } = ctx;
-  const c = cardOf('contributions', 1280, 424, ctx);
+  const c = cardOf('contributions', 1280, 452, ctx);
   const st = streaks(data.calendar);
-  const byDate = new Map(data.calendar.map((d) => [d.date, d]));
-  const last = new Date(st.last + 'T00:00:00Z');
-  const firstSunday = new Date(last.getTime() - (last.getUTCDay() + 52 * 7) * 86400000);
-  const pitch = 21.8;
-  const x0 = 88;
-  const y0 = 116;
-  let grid = '';
-  let yearTotal = 0;
-  let prevMonth = -1;
-  let labelCol = -9;
-  for (let w = 0; w < 53; w++) {
-    const colDate = new Date(firstSunday.getTime() + w * 7 * 86400000);
-    const m = colDate.getUTCMonth();
-    if (m !== prevMonth && w - labelCol >= 3 && w < 51) {
-      grid += c.text(x0 + w * pitch, y0 - 12, colDate.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }), { size: 18, fill: t.muted });
-      labelCol = w;
+  const months = new Map();
+  for (const d of data.calendar) months.set(d.date.slice(0, 7), (months.get(d.date.slice(0, 7)) ?? 0) + d.count);
+  const shown = [...months].slice(-28);
+  const max = Math.max(...shown.map(([, n]) => n));
+  const pitch = 1200 / shown.length;
+  const base = 276;
+  const block = 12;
+  let b = c.titleRow('~/contributions', 'per month, private repos included');
+  shown.forEach(([month, n], i) => {
+    const x = 40 + i * pitch;
+    const blocks = Math.ceil((n / max) * 12);
+    let bar = '';
+    for (let j = 0; j < Math.max(1, blocks); j++) {
+      bar += `<rect x="${r2(x)}" y="${base - (j + 1) * block}" width="${r2(pitch - 6)}" height="${block - 3}" rx="2" fill="${n ? t.squares[1 + Math.min(3, Math.floor(j / 3))] : t.empty}"/>`;
     }
-    prevMonth = m;
-    let col = '';
-    for (let d = 0; d < 7; d++) {
-      const date = new Date(colDate.getTime() + d * 86400000).toISOString().slice(0, 10);
-      if (date > st.last) continue;
-      const day = byDate.get(date);
-      yearTotal += day?.count ?? 0;
-      const inStreak = st.longest.len > 0 && date >= st.longest.start && date <= st.longest.end;
-      col += `<rect x="${r2(x0 + w * pitch)}" y="${r2(y0 + d * pitch)}" width="17.5" height="17.5" rx="3.5" fill="${t.squares[day?.level ?? 0]}"${inStreak ? ` stroke="${t.text}" stroke-width="2"` : ''}/>`;
-    }
-    grid += `<g ${c.anim('fade', 0.1 + w * 0.02)}>${col}</g>`;
-  }
-  ['Mon', 'Wed', 'Fri'].forEach((name, i) => {
-    grid += c.text(40, y0 + (1 + i * 2) * pitch + 14, name, { size: 18, fill: t.muted });
+    const mid = x + (pitch - 6) / 2;
+    b += `<g ${c.anim('rise', 0.1 + i * 0.04)}>${bar}${c.text(mid, base - Math.max(1, blocks) * block - 8, n, { size: 18, weight: 700, anchor: 'middle' })}</g>`;
+    const m = Number(month.slice(5));
+    if (i === 0 || m === 1 || (m % 3 === 1 && i > 2)) b += c.text(x, base + 22, m === 1 || i === 0 ? monthYear(`${month}-01`) : monthYear(`${month}-01`).slice(0, 3), { size: 18, fill: t.muted });
   });
-  let b = c.titleRow('~/contributions', `${fmtNum(yearTotal)} in the last year, private repos included`) + grid;
 
   const best = data.calendar.reduce((m, d) => (d.count > m.count ? d : m));
   const range = (s) => (s.len ? `${fmtDate(s.start, { year: false })} - ${fmtDate(s.end, { year: false })}` : 'none right now');
@@ -118,16 +56,16 @@ export async function contributions(ctx) {
     ['Merged PRs', fmtNum(data.totals.mergedPrs), 'public repos'],
     ['Public repos', fmtNum(data.totals.repos), 'on this account'],
   ];
-  b += `<rect x="40" y="294" width="1200" height="2" fill="${t.border}"/>`;
+  b += `<rect x="40" y="318" width="1200" height="2" fill="${t.border}"/>`;
   panel.forEach(([label, value, note], i) => {
     const x = 40 + i * 204;
-    b += c.text(x, 328, label, { size: 18, fill: t.muted });
-    b += c.text(x, 367, value, { size: 32, weight: 700, fill: t.strong });
-    b += c.text(x, 396, note, { size: 18, fill: t.muted });
+    b += c.text(x, 353, label, { size: 18, fill: t.muted });
+    b += c.text(x, 392, value, { size: 32, weight: 700, fill: t.strong });
+    b += c.text(x, 422, note, { size: 18, fill: t.muted });
   });
   return c.render(b, {
     title: 'Contributions',
-    desc: `${fmtNum(yearTotal)} contributions in the last year. ${panel.map(([l, v, n]) => `${l}: ${v} (${n})`).join('. ')}. The longest streak is outlined.`,
+    desc: `${panel.map(([l, v, n]) => `${l}: ${v} (${n})`).join('. ')}. Per month: ${shown.map(([m, n]) => `${monthYear(`${m}-01`)} ${n}`).join(', ')}.`,
   });
 }
 

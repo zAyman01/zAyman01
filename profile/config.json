@@ -4,7 +4,6 @@
   "role": "Full-stack developer and junior penetration tester",
   "location": "Aswan, Egypt",
   "timeZone": "Africa/Cairo",
-  "portrait": "profile/portrait.png",
   "about": [
     { "key": "now", "text": "MCP Checkpoint, a security gateway for AI agent tool calls" },
     { "key": "shipped", "text": "ODM 0.1.0, a download manager in Rust for Windows, Linux and macOS" },

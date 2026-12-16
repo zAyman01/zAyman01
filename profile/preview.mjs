@@ -42,6 +42,7 @@ const html = `<!DOCTYPE html>
   /* GitHub's profile README column is about 830px wide with 24px padding. */
   .readme { width: 830px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 0 24px; text-align: center; }
   .readme p { margin: 0 0 12px; }
+  .readme details { text-align: left; white-space: pre-wrap; margin-bottom: 8px; }
   .readme img { max-width: 100%; vertical-align: middle; }
   .light { background: #ffffff; color: #1f2328; border: 1px solid #d1d9e0; }
   .dark { background: #0d1117; color: #f0f6fc; border: 1px solid #3d444d; }

@@ -3,7 +3,7 @@
     {
       "file": "header",
       "width": "100%",
-      "alt": "Pixel portrait of MAHMOUD in sunglasses and a navy half-zip. Full-stack developer and junior penetration tester, based in Aswan, Egypt."
+      "alt": "Pixel scene of the Nile at Aswan with feluccas sailing past the west bank. The river is made of 1,840 contributions from the last year. MAHMOUD, Full-stack developer and junior penetration tester, based in Aswan, Egypt."
     }
   ],
   [
@@ -17,7 +17,7 @@
     {
       "file": "contributions",
       "width": "100%",
-      "alt": "1,840 contributions in the last year. Contributions: 2,114 (since Oct 2024). Current streak: 4 days (Dec 13 - Dec 16). Longest streak: 13 days (Nov 6 - Nov 18). Best day: 56 (Oct 30, 2026). Merged PRs: 14 (public repos). Public repos: 27 (on this account). The longest streak is outlined."
+      "alt": "Contributions: 2,114 (since Oct 2024). Current streak: 4 days (Dec 13 - Dec 16). Longest streak: 13 days (Nov 6 - Nov 18). Best day: 56 (Oct 30, 2026). Merged PRs: 14 (public repos). Public repos: 27 (on this account). Per month: Oct 2024 1, Nov 2024 0, Dec 2024 0, Jan 2025 0, Feb 2025 10, Mar 2025 19, Apr 2025 51, May 2025 26, Jun 2025 0, Jul 2025 5, Aug 2025 2, Sep 2025 0, Oct 2025 65, Nov 2025 83, Dec 2025 31, Jan 2026 22, Feb 2026 19, Mar 2026 20, Apr 2026 67, May 2026 94, Jun 2026 73, Jul 2026 269, Aug 2026 204, Sep 2026 206, Oct 2026 210, Nov 2026 377, Dec 2026 260."
     }
   ],
   [
@@ -78,6 +78,14 @@
   ],
   [
     {
+      "file": "download",
+      "width": "100%",
+      "href": "https://github.com/zAyman01/odm",
+      "alt": "ODM splits a file into ranges and fetches them in parallel, up to 32 connections. A connection that finishes early takes over part of what is left elsewhere. Progress is stored in SQLite, so a crash resumes where it stopped."
+    }
+  ],
+  [
+    {
       "file": "live",
       "width": "100%",
       "alt": "live: deployed and open to try"
@@ -109,6 +117,16 @@
       "alt": "Soundline: Marketing site"
     }
   ],
+  [
+    {
+      "file": "break-it-fix-it",
+      "width": "100%",
+      "alt": "break-it-fix-it: bugs from my vuln-project, open one to see the fix"
+    }
+  ],
+  {
+    "markdown": "<details>\n<summary><b>SQL injection</b>: the search box that reads your whole users table</summary>\n\n```diff\n- const sql = `SELECT * FROM users WHERE name LIKE '%${req.query.q}%'`\n- await db.query(sql)\n+ await db.query('SELECT * FROM users WHERE name LIKE $1', [`%${req.query.q}%`])\n```\n\nSend `' OR 1=1 --` and the first version returns every row. In the second, the input is only ever a value.\n\n</details>\n\n<details>\n<summary><b>Path traversal</b>: the download link that serves <code>/etc/passwd</code></summary>\n\n```diff\n- const file = path.join(__dirname, 'public', req.query.filename)\n+ const root = path.resolve('public')\n+ const file = path.resolve(root, String(req.query.filename))\n+ if (!file.startsWith(root + path.sep)) return res.sendStatus(403)\n```\n\n`path.join` happily walks up through `../../`. Resolve the path first, then check it is still inside the folder.\n\n</details>\n\n<details>\n<summary><b>Command injection</b>: an API that is really a shell</summary>\n\n```diff\n- execSync(req.body.cmd)\n+ const allowed = new Map([['uptime', ['uptime']], ['disk', ['df', '-h']]])\n+ const command = allowed.get(req.body.name)\n+ if (!command) return res.sendStatus(400)\n+ execFileSync(command[0], command.slice(1))\n```\n\nThe client picks a name from a list. It never gets to write the command.\n\n</details>\n\n<details>\n<summary><b>Weak hashing</b>: MD5 passwords</summary>\n\n```diff\n- crypto.createHash('md5').update(password).digest('hex')\n+ const salt = crypto.randomBytes(16)\n+ const hash = crypto.scryptSync(password, salt, 64)\n```\n\nMD5 is fast, which is exactly what someone guessing passwords wants. scrypt is slow and the salt makes every hash different.\n\n</details>"
+  },
   [
     {
       "file": "rhythm",
