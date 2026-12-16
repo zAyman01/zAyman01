@@ -1,0 +1,110 @@
+[
+  [
+    {
+      "file": "header",
+      "width": "100%",
+      "alt": "Pixel portrait and the name MAHMOUD lit up on a contribution grid. Full-stack developer and junior penetration tester, based in Aswan, Egypt."
+    }
+  ],
+  [
+    {
+      "file": "about",
+      "width": "100%",
+      "alt": "HEAD: build MCP Checkpoint, a security gateway for AI agent tool calls (today). learn Rust by shipping ODM, an open download manager (this week). ship the new IEEE Aswan branch site with ticketing and certificates (last month). start building for the web, then learn to break it (2024)"
+    }
+  ],
+  [
+    {
+      "file": "stack",
+      "width": "100%",
+      "alt": "Tools I use: TypeScript, JavaScript, Python, Rust, React, Next.js, Tailwind, Node.js, Express, FastAPI, MongoDB, PostgreSQL, Redis, Docker, Linux, Burp Suite."
+    }
+  ],
+  [
+    {
+      "file": "stats",
+      "width": "49%",
+      "alt": "Sample data. 1204 commits, 86 PRs, 23 issues, 41 stars, 32 repos."
+    },
+    {
+      "file": "languages",
+      "width": "49%",
+      "alt": "Sample data. TypeScript 42%, JavaScript 26%, Python 15%, Rust 9%, CSS 5%, Other 3%."
+    }
+  ],
+  [
+    {
+      "file": "streak",
+      "width": "100%",
+      "alt": "Sample data. 1136 total contributions. Current streak 0 days. Longest streak 21 days, 2026-09-27 to 2026-10-17."
+    }
+  ],
+  [
+    {
+      "file": "projects",
+      "width": "100%",
+      "alt": "Selected repositories: odm, talla, Gridly, soundline."
+    }
+  ],
+  [
+    {
+      "file": "project-odm",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/odm",
+      "alt": "Open Download Manager: segmented HTTP, BitTorrent, HLS/DASH and yt-dlp, with resume on SQLite. Written in Rust. Tags: cli, networking, downloads."
+    },
+    {
+      "file": "project-talla",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/talla",
+      "alt": "Storefront for MENA clothing stores that shows garments on a 3D mannequin so buyers build whole outfits. Written in TypeScript. Tags: nextjs, 3d, ecommerce."
+    }
+  ],
+  [
+    {
+      "file": "project-gridly",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/Gridly",
+      "alt": "Project management with Board, Table, Calendar and Timeline views, task dependencies and AI-assisted steps. Written in JavaScript. Tags: react, express, productivity."
+    },
+    {
+      "file": "project-soundline",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/soundline",
+      "alt": "Marketing site for a fictional B2B product, built as a design-system and scroll-storytelling exercise. Written in TypeScript. Tags: nextjs, design-system, tailwind."
+    }
+  ],
+  [
+    {
+      "file": "link-instagram",
+      "width": "23%",
+      "href": "https://www.instagram.com/YOUR_HANDLE",
+      "alt": "Instagram link"
+    },
+    {
+      "file": "link-github",
+      "width": "23%",
+      "href": "https://github.com/zAyman01",
+      "alt": "GitHub link"
+    },
+    {
+      "file": "link-linkedin",
+      "width": "23%",
+      "href": "https://www.linkedin.com/in/mahmoud-ayman-ez",
+      "alt": "LinkedIn link"
+    },
+    {
+      "file": "link-email",
+      "width": "23%",
+      "href": "mailto:you@example.com",
+      "alt": "Email link"
+    }
+  ],
+  [
+    {
+      "file": "footer",
+      "width": "100%",
+      "alt": "git push origin main, a bar of squares filling up, then: Everything up-to-date."
+    }
+  ]
+]
