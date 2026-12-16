@@ -24,19 +24,19 @@
     {
       "file": "stats",
       "width": "49%",
-      "alt": "Sample data. 1204 commits, 86 PRs, 23 issues, 41 stars, 32 repos."
+      "alt": "526 commits, 14 PRs, 0 issues, 0 stars, 27 repos."
     },
     {
       "file": "languages",
       "width": "49%",
-      "alt": "Sample data. TypeScript 42%, JavaScript 26%, Python 15%, Rust 9%, CSS 5%, Other 3%."
+      "alt": "TypeScript 44%, Jupyter Notebook 17%, Rust 12%, JavaScript 8%, CSS 8%, Other 11%."
     }
   ],
   [
     {
       "file": "streak",
       "width": "100%",
-      "alt": "Sample data. 1136 total contributions. Current streak 0 days. Longest streak 21 days, 2026-09-27 to 2026-10-17."
+      "alt": "2109 total contributions. Current streak 4 days. Longest streak 13 days, 2025-11-06 to 2025-11-18."
     }
   ],
   [
