@@ -1,4 +1,4 @@
-// Shared building blocks for every card: the SVG frame, embedded font, and looping keyframe animation.
+// Shared building blocks for every card: the SVG frame, embedded font, and build animations.
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import subsetFont from 'subset-font';
@@ -53,130 +53,32 @@ export function wrap(str, maxChars, maxLines = Infinity) {
   return lines;
 }
 
-// Deterministic PRNG so renders only change when the data changes.
-export function rng(seedStr) {
-  let h = 1779033703 ^ seedStr.length;
-  for (let i = 0; i < seedStr.length; i++) {
-    h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353);
-    h = (h << 13) | (h >>> 19);
-  }
-  let a = h >>> 0;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function hexToRgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-const toHex = (rgb) => '#' + rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
-
-// Spread a list of anchor colours into n evenly spaced shades.
-export function ramp(anchors, n) {
-  const rgbs = anchors.map(hexToRgb);
-  return Array.from({ length: n }, (_, i) => {
-    const t = (i / (n - 1)) * (rgbs.length - 1);
-    const k = Math.min(Math.floor(t), rgbs.length - 2);
-    const f = t - k;
-    return toHex(rgbs[k].map((v, j) => v + (rgbs[k + 1][j] - v) * f));
-  });
-}
-
-// Keyframe kinds. "hidden" is the state before the build, "shown" the finished state.
+// Keyframe kinds: from the state before the build to the finished state. Cards build once and stay.
 const KINDS = {
-  pop: {
-    inSec: 0.45,
-    hidden: 'opacity:0;transform:scale(.2)',
-    mid: 'opacity:1;transform:scale(1.18)',
-    shown: 'opacity:1;transform:scale(1)',
-    gone: 'opacity:0;transform:scale(.5)',
-  },
-  fade: { inSec: 0.5, hidden: 'opacity:0', shown: 'opacity:1', gone: 'opacity:0' },
-  rise: {
-    inSec: 0.55,
-    hidden: 'opacity:0;transform:translateY(12px)',
-    shown: 'opacity:1;transform:translateY(0)',
-    gone: 'opacity:0;transform:translateY(-6px)',
-  },
-  drop: {
-    inSec: 0.55,
-    hidden: 'opacity:0;transform:translateY(-90px)',
-    mid: 'opacity:1;transform:translateY(5px)',
-    shown: 'opacity:1;transform:translateY(0)',
-    gone: 'opacity:0;transform:translateY(0)',
-  },
-  flip: {
-    inSec: 0.6,
-    hidden: 'opacity:0;transform:scaleX(0)',
-    mid: 'opacity:1;transform:scaleX(-.6)',
-    shown: 'opacity:1;transform:scaleX(1)',
-    gone: 'opacity:0;transform:scaleX(0)',
-  },
-  draw: {
-    inSec: 2.0,
-    hidden: 'stroke-dashoffset:1;opacity:1',
-    shown: 'stroke-dashoffset:0;opacity:1',
-    gone: 'stroke-dashoffset:0;opacity:0',
-  },
+  pop: { sec: 0.45, frames: '0%{opacity:0;transform:scale(.2)}65%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}' },
+  fade: { sec: 0.5, frames: '0%{opacity:0}100%{opacity:1}' },
+  rise: { sec: 0.55, frames: '0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}' },
 };
 
 export class Card {
-  constructor({ width, height, mode, theme, period = 12, id }) {
-    Object.assign(this, { width, height, mode, theme, period, id });
+  constructor({ width, height, mode, theme, id }) {
+    Object.assign(this, { width, height, mode, theme, id });
     this.chars = { 400: new Set(), 700: new Set() };
     this.frames = new Map();
-    this.extraCss = [];
-    this.defs = [];
-    this.uid = 0;
     this.classes = new Map();
   }
 
-  nextId(prefix) {
-    return `${this.id}-${prefix}${this.uid++}`;
-  }
-
-  // When an element that started building at `start` clears again. Clearing ripples in build order.
-  clearAt(start, outSec = 0.45) {
-    const T = this.period;
-    return Math.min(T - 2 + start * 0.15, T - 0.3 - outSec);
-  }
-
-  // Returns a style attribute that runs a build/hold/clear loop for one element.
-  anim(kind, start, { clear, inSec, outSec = 0.45, ease = 'cubic-bezier(.2,.7,.3,1)' } = {}) {
-    const def = KINDS[kind];
-    const T = this.period;
-    const inS = inSec ?? def.inSec;
-    const clr = clear ?? this.clearAt(start, outSec);
-    const pct = (s) => Math.max(0, Math.min(100, Math.round((s / T) * 1000) / 10));
-    const pIn = pct(inS);
-    const pHold = Math.max(pIn + 0.5, Math.round(((clr - start) / T) * 200) / 2);
-    const pOut = Math.min(100, pHold + pct(outSec));
-    const name = `${kind}_${String(pIn).replace('.', '_')}_${String(pHold).replace('.', '_')}`;
-    if (!this.frames.has(name)) {
-      const parts = [`0%{${def.hidden}}`];
-      if (def.mid) parts.push(`${r2(pIn * 0.65)}%{${def.mid}}`);
-      parts.push(`${pIn}%,${pHold}%{${def.shown}}`);
-      parts.push(`${pOut}%,100%{${def.gone}}`);
-      this.frames.set(name, `@keyframes ${name}{${parts.join('')}}`);
-    }
-    return this.cls(`${name} ${T}s ${ease} ${r2(start)}s infinite backwards`);
+  // Returns a class attribute that plays one build animation after `start` seconds.
+  anim(kind, start) {
+    const { sec, frames } = KINDS[kind];
+    this.frames.set(kind, `@keyframes ${kind}{${frames}}`);
+    return this.cls(`${kind} ${sec}s cubic-bezier(.2,.7,.3,1) ${r2(start)}s backwards`);
   }
 
   // Animations are shared through short class names to keep files small.
   cls(animation) {
     if (!this.classes.has(animation)) this.classes.set(animation, `k${this.classes.size.toString(36)}`);
     return `class="a ${this.classes.get(animation)}"`;
-  }
-
-  // Raw keyframes for one-off effects. Returns an animation style attribute.
-  custom(name, frames, start = 0, { ease = 'linear', iterations = 'infinite', period } = {}) {
-    if (!this.frames.has(name)) this.frames.set(name, `@keyframes ${name}{${frames}}`);
-    return this.cls(`${name} ${period ?? this.period}s ${ease} ${r2(start)}s ${iterations} backwards`);
   }
 
   text(x, y, str, { size = 16, weight = 400, fill, anchor, attrs = '', ls } = {}) {
@@ -188,37 +90,13 @@ export class Card {
     return `<text x="${r2(x)}" y="${r2(y)}" font-size="${size}"${w} fill="${fill ?? this.theme.text}"${a}${l} ${attrs}>${esc(s)}</text>`;
   }
 
-  // A line of text made of differently styled runs: parts = [[text, { fill, weight }], ...].
-  rich(x, y, parts, { size = 16, anchor, attrs = '' } = {}) {
-    const spans = parts
-      .map(([s, o = {}]) => {
-        const w = (o.weight ?? 400) >= 600 ? 700 : 400;
-        for (const ch of s) this.chars[w].add(ch);
-        return `<tspan${o.fill ? ` fill="${o.fill}"` : ''}${w === 700 ? ' font-weight="700"' : ''}>${esc(s)}</tspan>`;
-      })
-      .join('');
-    const a = anchor ? ` text-anchor="${anchor}"` : '';
-    return `<text x="${r2(x)}" y="${r2(y)}" font-size="${size}" fill="${this.theme.text}"${a} xml:space="preserve" ${attrs}>${spans}</text>`;
-  }
-
-  // The title row every card shares: a small accent square and a ~/path label, plus an optional
-  // "Sample data" pill on the right.
-  titleRow(title, { sample = false, right = '', y = 52, x = 40 } = {}) {
+  // The title row every card shares: a small accent square, a ~/path label and a muted note.
+  titleRow(title, note = '', { y = 56, x = 40 } = {}) {
     const t = this.theme;
-    let out = `<g ${this.anim('fade', 0)}>`;
-    out += `<rect x="${x}" y="${y - 14}" width="14" height="14" rx="3" fill="${t.accent}"/>`;
-    out += this.text(x + 26, y, title, { size: 20, weight: 700 });
-    if (right) out += this.text(x + 26 + textWidth(title, 20) + 16, y, right, { size: 16, fill: t.muted });
-    out += '</g>';
-    if (sample) out += this.samplePill(this.width - 40, y);
+    let out = `<rect x="${x}" y="${y - 17}" width="16" height="16" rx="3" fill="${t.accent}" ${this.anim('pop', 0)}/>`;
+    out += this.text(x + 30, y, title, { size: 24, weight: 700 });
+    if (note) out += this.text(this.width - x, y, note, { size: 18, fill: t.muted, anchor: 'end' });
     return out;
-  }
-
-  samplePill(rightX, y) {
-    const t = this.theme;
-    const label = 'Sample data';
-    const w = textWidth(label, 13) + 22;
-    return `<g><rect x="${r2(rightX - w)}" y="${y - 17}" width="${r2(w)}" height="24" rx="12" fill="none" stroke="${t.muted}" stroke-dasharray="3 3"/>${this.text(rightX - w / 2, y, label, { size: 13, fill: t.muted, anchor: 'middle' })}</g>`;
   }
 
   async render(body, { title, desc }) {
@@ -238,7 +116,6 @@ export class Card {
       `.a{transform-box:fill-box;transform-origin:50% 50%}`,
       ...this.frames.values(),
       ...[...this.classes].map(([a, k]) => `.${k}{animation:${a}}`),
-      ...this.extraCss,
       `@media (prefers-reduced-motion:reduce){.a,.a *{animation:none!important}}`,
     ].join('\n');
     const { width: W, height: H } = this;
@@ -248,7 +125,6 @@ export class Card {
 <style>
 ${css}
 </style>
-${this.defs.length ? `<defs>${this.defs.join('')}</defs>` : ''}
 <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="2"/>
 ${body}
 </svg>
@@ -256,15 +132,8 @@ ${body}
   }
 }
 
-// Builds the colour set one mode uses: the 5 square levels, plus 7 face shades from light ink to heavy ink.
+// Adds the named shades the cards use to a theme from config.json.
 export function makeTheme(base, mode) {
   const s = base.squares;
-  return {
-    ...base,
-    mode,
-    empty: s[0],
-    accent: s[3],
-    strong: mode === 'dark' ? s[4] : s[3],
-    ink: ramp(s.slice(1), 7),
-  };
+  return { ...base, empty: s[0], accent: s[3], strong: mode === 'dark' ? s[4] : s[3] };
 }

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { makeTheme } from './lib/core.mjs';
 import { loadData } from './lib/data.mjs';
-import { faceGrid } from './lib/photo.mjs';
+import { loadPortrait } from './lib/photo.mjs';
 import { readme } from './lib/layout.mjs';
 import * as cards from './lib/cards.mjs';
 
@@ -12,14 +12,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const outDir = path.join(here, 'cards');
 const config = JSON.parse(await readFile(path.join(here, 'config.json'), 'utf8'));
-const data = await loadData(here, config.username);
-const face = await faceGrid(
-  [config.photo && path.join(root, config.photo), path.join(here, 'data', 'avatar.png')],
-  config.photoCrop,
-);
-
-console.log(`render: ${data.sample ? 'no fetched data, using SAMPLE data' : `data fetched ${data.fetchedAt}`}`);
-console.log(`render: portrait from ${face.source ? path.relative(root, face.source) : 'built-in placeholder (add profile/photo.jpg)'}`);
+const data = await loadData(here);
+const portrait = await loadPortrait(path.join(root, config.portrait));
+console.log(`render: data fetched ${data.fetchedAt}`);
 
 await mkdir(outDir, { recursive: true });
 for (const f of await readdir(outDir)) if (f.endsWith('.svg')) await rm(path.join(outDir, f));
@@ -31,7 +26,7 @@ const written = [];
 async function draw(file, fn, { width, href } = {}) {
   let alt = '';
   for (const mode of ['light', 'dark']) {
-    const ctx = { config, data, face, mode, theme: makeTheme(config.theme[mode], mode) };
+    const ctx = { config, data, portrait, mode, theme: makeTheme(config.theme[mode], mode) };
     const svg = await fn(ctx);
     if (!alt) alt = svg.match(/<desc[^>]*>([^<]*)<\/desc>/)[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
     await writeFile(path.join(outDir, `${file}-${mode}.svg`), svg);
@@ -40,25 +35,35 @@ async function draw(file, fn, { width, href } = {}) {
   return { file, width, href, alt };
 }
 
+const full = { width: '100%' };
+const half = { width: '49%' };
+const heading = (file, note) => draw(file, (ctx) => cards.heading(ctx, file, `~/${file}`, note), full);
+const buttons = (prefix, items, width, svgWidth) =>
+  Promise.all(items.map((l) => draw(`${prefix}-${slug(l.label)}`, (ctx) => cards.button(ctx, l, svgWidth), { width, href: l.url })));
+
+const projects = await Promise.all(
+  config.projects.map((p) =>
+    draw(`project-${slug(p.name)}`, (ctx) => cards.project(ctx, p), { ...half, href: `https://github.com/${config.username}/${p.name}` }),
+  ),
+);
+const projectRows = [];
+for (let i = 0; i < projects.length; i += 2) projectRows.push(projects.slice(i, i + 2));
+
 const rows = [
-  [await draw('header', cards.header, { width: '100%' })],
-  [await draw('about', cards.about, { width: '100%' })],
-  [await draw('stack', cards.stack, { width: '100%' })],
-  [await draw('stats', cards.stats, { width: '49%' }), await draw('languages', cards.languages, { width: '49%' })],
-  [await draw('streak', cards.streak, { width: '100%' })],
-  [await draw('projects', cards.projectsHeading, { width: '100%' })],
+  [await draw('header', cards.header, full)],
+  [await draw('about', cards.about, full)],
+  [await draw('contributions', cards.contributions, full)],
+  [await draw('log', cards.log, full)],
+  [await heading('projects', 'commit counts are mine, not the whole team')],
+  ...projectRows,
+  [await heading('live', 'deployed and open to try')],
+  await buttons('demo', config.demos, '24%', 310),
+  [await draw('rhythm', cards.rhythmCard, half), await draw('languages', cards.languages, half)],
+  [await draw('timeline', cards.timeline, full)],
+  [await draw('stack', cards.stack, full)],
+  [await heading('contact', 'numbers come from the GitHub API, rebuilt daily')],
+  await buttons('link', config.links, '32%', 415),
 ];
-const projects = [];
-for (const [i, p] of config.projects.slice(0, 4).entries()) {
-  projects.push(await draw(`project-${slug(p.name)}`, (ctx) => cards.project(ctx, p, i), { width: '49%', href: p.url }));
-}
-for (let i = 0; i < projects.length; i += 2) rows.push(projects.slice(i, i + 2));
-const links = [];
-for (const [i, l] of config.links.slice(0, 4).entries()) {
-  links.push(await draw(`link-${slug(l.label)}`, (ctx) => cards.linkButton(ctx, l, i), { width: '23%', href: l.url }));
-}
-rows.push(links);
-rows.push([await draw('footer', cards.footer, { width: '100%' })]);
 
 await writeFile(path.join(root, 'README.md'), readme(rows, config));
 await writeFile(path.join(here, 'cards', 'layout.json'), JSON.stringify(rows, null, 2) + '\n');

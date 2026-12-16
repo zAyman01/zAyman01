@@ -3,14 +3,129 @@
     {
       "file": "header",
       "width": "100%",
-      "alt": "Pixel portrait and the name MAHMOUD lit up on a contribution grid. Full-stack developer and junior penetration tester, based in Aswan, Egypt."
+      "alt": "Pixel portrait of MAHMOUD in sunglasses and a navy half-zip. Full-stack developer and junior penetration tester, based in Aswan, Egypt."
     }
   ],
   [
     {
       "file": "about",
       "width": "100%",
-      "alt": "HEAD: build MCP Checkpoint, a security gateway for AI agent tool calls (today). learn Rust by shipping ODM, an open download manager (this week). ship the new IEEE Aswan branch site with ticketing and certificates (last month). start building for the web, then learn to break it (2024)"
+      "alt": "now: MCP Checkpoint, a security gateway for AI agent tool calls. shipped: ODM 0.1.0, a download manager in Rust for Windows, Linux and macOS. team: IEEE Aswan Student Branch website, with ticketing and certificates. learning: Web penetration testing. open to: Freelance projects and developer roles."
+    }
+  ],
+  [
+    {
+      "file": "contributions",
+      "width": "100%",
+      "alt": "1,839 contributions in the last year. Contributions: 2,113 (since Oct 2024). Current streak: 4 days (Dec 13 - Dec 16). Longest streak: 13 days (Nov 6 - Nov 18). Best day: 56 (Oct 30, 2026). Merged PRs: 14 (public repos). Public repos: 27 (on this account). The longest streak is outlined."
+    }
+  ],
+  [
+    {
+      "file": "log",
+      "width": "100%",
+      "alt": "masroof: docs(env): update backend and frontend .env.example templates (Dec 5, 2026). odm: fix(ci): run the slow bridge tests in real time so paused time cannot… (Nov 14, 2026). Gridly: Record canonical deployment and refreshed Git connection (Oct 12, 2026). talla: docs(docs): tick the Phase F plan steps that are done (Sep 6, 2026). meridian-ai-web: feat(design): complete Obsidian Signal redesign with bespoke componen… (Aug 27, 2026)."
+    }
+  ],
+  [
+    {
+      "file": "projects",
+      "width": "100%",
+      "alt": "projects: commit counts are mine, not the whole team"
+    }
+  ],
+  [
+    {
+      "file": "project-masroof",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/masroof",
+      "alt": "masroof: Voice-first money tracker for salaried employees in Egypt. You speak, AI drafts the entry, plain code does the math. TypeScript, 86 commits."
+    },
+    {
+      "file": "project-odm",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/odm",
+      "alt": "odm: Download manager: segmented HTTP, BitTorrent, HLS/DASH and yt-dlp. Interrupted HTTP downloads resume from SQLite. Rust, 136 commits."
+    }
+  ],
+  [
+    {
+      "file": "project-talla",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/talla",
+      "alt": "talla: Storefront for clothing stores in MENA. Shoppers dress a 3D mannequin and order the whole outfit. TypeScript, 14 commits."
+    },
+    {
+      "file": "project-gridly",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/Gridly",
+      "alt": "Gridly: Project management with board, table, calendar and timeline views, plus task dependencies. TypeScript, 8 commits."
+    }
+  ],
+  [
+    {
+      "file": "project-frauddetectionproject",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/FraudDetectionProject",
+      "alt": "FraudDetectionProject: Five models compared on the IEEE-CIS transactions dataset, where about 3.5% of rows are fraud. Jupyter Notebook, 15 commits."
+    },
+    {
+      "file": "project-vuln-project",
+      "width": "49%",
+      "href": "https://github.com/zAyman01/vuln-project",
+      "alt": "vuln-project: A Node and React app that is broken on purpose: SQL injection, XSS, path traversal and more. For testing scanners. JavaScript, 1 commit."
+    }
+  ],
+  [
+    {
+      "file": "live",
+      "width": "100%",
+      "alt": "live: deployed and open to try"
+    }
+  ],
+  [
+    {
+      "file": "demo-masroof",
+      "width": "24%",
+      "href": "https://masroof-ai.vercel.app",
+      "alt": "Masroof: Voice money tracker"
+    },
+    {
+      "file": "demo-gridly",
+      "width": "24%",
+      "href": "https://gridly-zeta.vercel.app",
+      "alt": "Gridly: Project boards"
+    },
+    {
+      "file": "demo-bookhouse",
+      "width": "24%",
+      "href": "https://book-house-nine.vercel.app",
+      "alt": "BookHouse: E-book marketplace"
+    },
+    {
+      "file": "demo-soundline",
+      "width": "24%",
+      "href": "https://soundline-sigma.vercel.app",
+      "alt": "Soundline: Marketing site"
+    }
+  ],
+  [
+    {
+      "file": "rhythm",
+      "width": "49%",
+      "alt": "When I commit, Africa/Cairo time. Commits: 416. Busiest hour: 21:00. Busiest day: Thu."
+    },
+    {
+      "file": "languages",
+      "width": "49%",
+      "alt": "TypeScript 53%, Rust 15%, JavaScript 9%, CSS 9%, Java 9%, Other 5%. By bytes in public repos, Jupyter notebooks left out."
+    }
+  ],
+  [
+    {
+      "file": "timeline",
+      "width": "100%",
+      "alt": "My commits by main repository language since Feb 2025: Rust 136, TypeScript 119, HTML 55, JavaScript 38, Java 32, Jupyter Notebook 24, CSS 6, C++ 3."
     }
   ],
   [
@@ -22,89 +137,29 @@
   ],
   [
     {
-      "file": "stats",
-      "width": "49%",
-      "alt": "526 commits, 14 PRs, 0 issues, 0 stars, 27 repos."
-    },
-    {
-      "file": "languages",
-      "width": "49%",
-      "alt": "TypeScript 44%, Jupyter Notebook 17%, Rust 12%, JavaScript 8%, CSS 8%, Other 11%."
-    }
-  ],
-  [
-    {
-      "file": "streak",
+      "file": "contact",
       "width": "100%",
-      "alt": "2109 total contributions. Current streak 4 days. Longest streak 13 days, 2025-11-06 to 2025-11-18."
+      "alt": "contact: numbers come from the GitHub API, rebuilt daily"
     }
   ],
   [
     {
-      "file": "projects",
-      "width": "100%",
-      "alt": "Selected repositories: odm, talla, Gridly, soundline."
-    }
-  ],
-  [
-    {
-      "file": "project-odm",
-      "width": "49%",
-      "href": "https://github.com/zAyman01/odm",
-      "alt": "Open Download Manager: segmented HTTP, BitTorrent, HLS/DASH and yt-dlp, with resume on SQLite. Written in Rust. Tags: cli, networking, downloads."
-    },
-    {
-      "file": "project-talla",
-      "width": "49%",
-      "href": "https://github.com/zAyman01/talla",
-      "alt": "Storefront for MENA clothing stores that shows garments on a 3D mannequin so buyers build whole outfits. Written in TypeScript. Tags: nextjs, 3d, ecommerce."
-    }
-  ],
-  [
-    {
-      "file": "project-gridly",
-      "width": "49%",
-      "href": "https://github.com/zAyman01/Gridly",
-      "alt": "Project management with Board, Table, Calendar and Timeline views, task dependencies and AI-assisted steps. Written in JavaScript. Tags: react, express, productivity."
-    },
-    {
-      "file": "project-soundline",
-      "width": "49%",
-      "href": "https://github.com/zAyman01/soundline",
-      "alt": "Marketing site for a fictional B2B product, built as a design-system and scroll-storytelling exercise. Written in TypeScript. Tags: nextjs, design-system, tailwind."
-    }
-  ],
-  [
-    {
-      "file": "link-instagram",
-      "width": "23%",
-      "href": "https://www.instagram.com/YOUR_HANDLE",
-      "alt": "Instagram link"
-    },
-    {
-      "file": "link-github",
-      "width": "23%",
-      "href": "https://github.com/zAyman01",
-      "alt": "GitHub link"
+      "file": "link-website",
+      "width": "32%",
+      "href": "https://mahmoudayman.dev",
+      "alt": "Website: mahmoudayman.dev"
     },
     {
       "file": "link-linkedin",
-      "width": "23%",
+      "width": "32%",
       "href": "https://www.linkedin.com/in/mahmoud-ayman-ez",
-      "alt": "LinkedIn link"
+      "alt": "LinkedIn: mahmoud-ayman-ez"
     },
     {
-      "file": "link-email",
-      "width": "23%",
-      "href": "mailto:you@example.com",
-      "alt": "Email link"
-    }
-  ],
-  [
-    {
-      "file": "footer",
-      "width": "100%",
-      "alt": "git push origin main, a bar of squares filling up, then: Everything up-to-date."
+      "file": "link-instagram",
+      "width": "32%",
+      "href": "https://www.instagram.com/mayman.exe/",
+      "alt": "Instagram: @mayman.exe"
     }
   ]
 ]

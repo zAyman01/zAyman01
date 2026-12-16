@@ -26,6 +26,7 @@ for (const f of files) {
   if (external.length) problems.push(`loads outside files: ${external.map((m) => m[1] ?? m[2]).join(', ')}`);
   if (/<text/.test(svg) && !/@font-face\{font-family:'JBM'/.test(svg)) problems.push('text without the embedded font');
   if (!/prefers-reduced-motion/.test(svg)) problems.push('no reduced-motion rule');
+  if (/ infinite/.test(svg)) problems.push('loops forever');
   if (!/<title/.test(svg)) problems.push('no <title>');
   const kb = Buffer.byteLength(svg) / 1024;
   if (kb > 1024) problems.push(`too large (${kb.toFixed(0)} KB)`);

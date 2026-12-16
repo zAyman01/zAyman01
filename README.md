@@ -2,11 +2,58 @@
 <div align="center">
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Pixel portrait and the name MAHMOUD lit up on a contribution grid. Full-stack developer and junior penetration tester, based in Aswan, Egypt."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Pixel portrait of MAHMOUD in sunglasses and a navy half-zip. Full-stack developer and junior penetration tester, based in Aswan, Egypt."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img src="profile/cards/about-light.svg" width="100%" alt="HEAD: build MCP Checkpoint, a security gateway for AI agent tool calls (today). learn Rust by shipping ODM, an open download manager (this week). ship the new IEEE Aswan branch site with ticketing and certificates (last month). start building for the web, then learn to break it (2024)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img src="profile/cards/about-light.svg" width="100%" alt="now: MCP Checkpoint, a security gateway for AI agent tool calls. shipped: ODM 0.1.0, a download manager in Rust for Windows, Linux and macOS. team: IEEE Aswan Student Branch website, with ticketing and certificates. learning: Web penetration testing. open to: Freelance projects and developer roles."></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="1,839 contributions in the last year. Contributions: 2,113 (since Oct 2024). Current streak: 4 days (Dec 13 - Dec 16). Longest streak: 13 days (Nov 6 - Nov 18). Best day: 56 (Oct 30, 2026). Merged PRs: 14 (public repos). Public repos: 27 (on this account). The longest streak is outlined."></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/log-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/log-light.svg"><img src="profile/cards/log-light.svg" width="100%" alt="masroof: docs(env): update backend and frontend .env.example templates (Dec 5, 2026). odm: fix(ci): run the slow bridge tests in real time so paused time cannot… (Nov 14, 2026). Gridly: Record canonical deployment and refreshed Git connection (Oct 12, 2026). talla: docs(docs): tick the Phase F plan steps that are done (Sep 6, 2026). meridian-ai-web: feat(design): complete Obsidian Signal redesign with bespoke componen… (Aug 27, 2026)."></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="projects: commit counts are mine, not the whole team"></picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/zAyman01/masroof"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-masroof-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-masroof-light.svg"><img src="profile/cards/project-masroof-light.svg" width="49%" alt="masroof: Voice-first money tracker for salaried employees in Egypt. You speak, AI drafts the entry, plain code does the math. TypeScript, 86 commits."></picture></a>
+<a href="https://github.com/zAyman01/odm"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-odm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-odm-light.svg"><img src="profile/cards/project-odm-light.svg" width="49%" alt="odm: Download manager: segmented HTTP, BitTorrent, HLS/DASH and yt-dlp. Interrupted HTTP downloads resume from SQLite. Rust, 136 commits."></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/zAyman01/talla"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-talla-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-talla-light.svg"><img src="profile/cards/project-talla-light.svg" width="49%" alt="talla: Storefront for clothing stores in MENA. Shoppers dress a 3D mannequin and order the whole outfit. TypeScript, 14 commits."></picture></a>
+<a href="https://github.com/zAyman01/Gridly"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-gridly-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-gridly-light.svg"><img src="profile/cards/project-gridly-light.svg" width="49%" alt="Gridly: Project management with board, table, calendar and timeline views, plus task dependencies. TypeScript, 8 commits."></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/zAyman01/FraudDetectionProject"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-frauddetectionproject-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-frauddetectionproject-light.svg"><img src="profile/cards/project-frauddetectionproject-light.svg" width="49%" alt="FraudDetectionProject: Five models compared on the IEEE-CIS transactions dataset, where about 3.5% of rows are fraud. Jupyter Notebook, 15 commits."></picture></a>
+<a href="https://github.com/zAyman01/vuln-project"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-vuln-project-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-vuln-project-light.svg"><img src="profile/cards/project-vuln-project-light.svg" width="49%" alt="vuln-project: A Node and React app that is broken on purpose: SQL injection, XSS, path traversal and more. For testing scanners. JavaScript, 1 commit."></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/live-light.svg"><img src="profile/cards/live-light.svg" width="100%" alt="live: deployed and open to try"></picture>
+</p>
+
+<p align="center">
+<a href="https://masroof-ai.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/demo-masroof-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/demo-masroof-light.svg"><img src="profile/cards/demo-masroof-light.svg" width="24%" alt="Masroof: Voice money tracker"></picture></a>
+<a href="https://gridly-zeta.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/demo-gridly-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/demo-gridly-light.svg"><img src="profile/cards/demo-gridly-light.svg" width="24%" alt="Gridly: Project boards"></picture></a>
+<a href="https://book-house-nine.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/demo-bookhouse-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/demo-bookhouse-light.svg"><img src="profile/cards/demo-bookhouse-light.svg" width="24%" alt="BookHouse: E-book marketplace"></picture></a>
+<a href="https://soundline-sigma.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/demo-soundline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/demo-soundline-light.svg"><img src="profile/cards/demo-soundline-light.svg" width="24%" alt="Soundline: Marketing site"></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/rhythm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/rhythm-light.svg"><img src="profile/cards/rhythm-light.svg" width="49%" alt="When I commit, Africa/Cairo time. Commits: 416. Busiest hour: 21:00. Busiest day: Thu."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="TypeScript 53%, Rust 15%, JavaScript 9%, CSS 9%, Java 9%, Other 5%. By bytes in public repos, Jupyter notebooks left out."></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/timeline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/timeline-light.svg"><img src="profile/cards/timeline-light.svg" width="100%" alt="My commits by main repository language since Feb 2025: Rust 136, TypeScript 119, HTML 55, JavaScript 38, Java 32, Jupyter Notebook 24, CSS 6, C++ 3."></picture>
 </p>
 
 <p align="center">
@@ -14,37 +61,13 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="526 commits, 14 PRs, 0 issues, 0 stars, 27 repos."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="TypeScript 44%, Jupyter Notebook 17%, Rust 12%, JavaScript 8%, CSS 8%, Other 11%."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-light.svg"><img src="profile/cards/contact-light.svg" width="100%" alt="contact: numbers come from the GitHub API, rebuilt daily"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="2109 total contributions. Current streak 4 days. Longest streak 13 days, 2025-11-06 to 2025-11-18."></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected repositories: odm, talla, Gridly, soundline."></picture>
-</p>
-
-<p align="center">
-<a href="https://github.com/zAyman01/odm"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-odm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-odm-light.svg"><img src="profile/cards/project-odm-light.svg" width="49%" alt="Open Download Manager: segmented HTTP, BitTorrent, HLS/DASH and yt-dlp, with resume on SQLite. Written in Rust. Tags: cli, networking, downloads."></picture></a>
-<a href="https://github.com/zAyman01/talla"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-talla-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-talla-light.svg"><img src="profile/cards/project-talla-light.svg" width="49%" alt="Storefront for MENA clothing stores that shows garments on a 3D mannequin so buyers build whole outfits. Written in TypeScript. Tags: nextjs, 3d, ecommerce."></picture></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/zAyman01/Gridly"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-gridly-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-gridly-light.svg"><img src="profile/cards/project-gridly-light.svg" width="49%" alt="Project management with Board, Table, Calendar and Timeline views, task dependencies and AI-assisted steps. Written in JavaScript. Tags: react, express, productivity."></picture></a>
-<a href="https://github.com/zAyman01/soundline"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-soundline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-soundline-light.svg"><img src="profile/cards/project-soundline-light.svg" width="49%" alt="Marketing site for a fictional B2B product, built as a design-system and scroll-storytelling exercise. Written in TypeScript. Tags: nextjs, design-system, tailwind."></picture></a>
-</p>
-
-<p align="center">
-<a href="https://www.instagram.com/YOUR_HANDLE"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-instagram-light.svg"><img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram link"></picture></a>
-<a href="https://github.com/zAyman01"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg"><img src="profile/cards/link-github-light.svg" width="23%" alt="GitHub link"></picture></a>
-<a href="https://www.linkedin.com/in/mahmoud-ayman-ez"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg"><img src="profile/cards/link-linkedin-light.svg" width="23%" alt="LinkedIn link"></picture></a>
-<a href="mailto:you@example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-email-light.svg"><img src="profile/cards/link-email-light.svg" width="23%" alt="Email link"></picture></a>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main, a bar of squares filling up, then: Everything up-to-date."></picture>
+<a href="https://mahmoudayman.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-website-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-website-light.svg"><img src="profile/cards/link-website-light.svg" width="32%" alt="Website: mahmoudayman.dev"></picture></a>
+<a href="https://www.linkedin.com/in/mahmoud-ayman-ez"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg"><img src="profile/cards/link-linkedin-light.svg" width="32%" alt="LinkedIn: mahmoud-ayman-ez"></picture></a>
+<a href="https://www.instagram.com/mayman.exe/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-instagram-light.svg"><img src="profile/cards/link-instagram-light.svg" width="32%" alt="Instagram: @mayman.exe"></picture></a>
 </p>
 
 </div>

@@ -1,5 +1,5 @@
 // Reads public GitHub data for the profile cards and saves it to profile/data/github.json.
-// Needs GITHUB_TOKEN. Without it, prints a message and exits cleanly (render.mjs then uses sample data).
+// Needs GITHUB_TOKEN. Commits, PRs and repos count only public work, so a personal token and the Actions token agree.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -9,8 +9,8 @@ const config = JSON.parse(await readFile(path.join(here, 'config.json'), 'utf8')
 const token = process.env.GITHUB_TOKEN;
 
 if (!token) {
-  console.log('fetch: GITHUB_TOKEN is not set, skipping. The cards will use sample data.');
-  process.exit(0);
+  console.error('fetch: GITHUB_TOKEN is not set.');
+  process.exit(1);
 }
 
 async function gql(query, variables) {
@@ -36,15 +36,13 @@ async function gql(query, variables) {
 const login = config.username;
 
 const userData = await gql(
-  `query($login: String!) {
+  `query($login: String!, $prs: String!) {
     user(login: $login) {
-      login name avatarUrl createdAt
-      followers { totalCount }
-      pullRequests { totalCount }
-      issues { totalCount }
+      id login createdAt
     }
+    search(query: $prs, type: ISSUE) { issueCount }
   }`,
-  { login },
+  { login, prs: `author:${login} type:pr is:merged is:public` },
 );
 const user = userData.user;
 if (!user) throw new Error(`User ${login} not found`);
@@ -59,7 +57,7 @@ do {
         repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC) {
           pageInfo { hasNextPage endCursor }
           nodes {
-            name url isFork stargazerCount
+            name isFork
             primaryLanguage { name color }
             languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
               edges { size node { name color } }
@@ -75,9 +73,42 @@ do {
   after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
 } while (after);
 
-// Contribution calendar and commit counts, one calendar year at a time since the account was created.
+// The user's commits on the default branch of each public repository, newest first.
+const commits = [];
+for (const repo of repos.filter((r) => !r.isFork)) {
+  let cursor = null;
+  do {
+    const d = await gql(
+      `query($login: String!, $name: String!, $author: ID!, $after: String) {
+        repository(owner: $login, name: $name) {
+          defaultBranchRef { target { ... on Commit {
+            history(first: 100, after: $after, author: { id: $author }) {
+              pageInfo { hasNextPage endCursor }
+              nodes { oid messageHeadline authoredDate parents { totalCount } }
+            }
+          } } }
+        }
+      }`,
+      { login, name: repo.name, author: user.id, after: cursor },
+    );
+    const page = d.repository.defaultBranchRef?.target.history;
+    if (!page) break; // empty repository
+    for (const n of page.nodes) {
+      commits.push({
+        repo: repo.name,
+        sha: n.oid.slice(0, 7),
+        message: n.messageHeadline,
+        date: new Date(n.authoredDate).toISOString(),
+        merge: n.parents.totalCount > 1,
+      });
+    }
+    cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
+  } while (cursor);
+}
+commits.sort((a, b) => b.date.localeCompare(a.date));
+
+// Contribution calendar, one calendar year at a time since the account was created.
 const days = [];
-let commits = 0;
 const created = new Date(user.createdAt);
 const now = new Date();
 for (let year = created.getUTCFullYear(); year <= now.getUTCFullYear(); year++) {
@@ -87,8 +118,6 @@ for (let year = created.getUTCFullYear(); year <= now.getUTCFullYear(); year++) 
     `query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         contributionsCollection(from: $from, to: $to) {
-          totalCommitContributions
-          restrictedContributionsCount
           contributionCalendar {
             weeks { contributionDays { date contributionCount contributionLevel } }
           }
@@ -98,7 +127,6 @@ for (let year = created.getUTCFullYear(); year <= now.getUTCFullYear(); year++) 
     { login, from: from.toISOString(), to: to.toISOString() },
   );
   const c = d.user.contributionsCollection;
-  commits += c.totalCommitContributions;
   for (const w of c.contributionCalendar.weeks) {
     for (const day of w.contributionDays) days.push(day);
   }
@@ -123,24 +151,19 @@ for (const r of repos.filter((r) => !r.isFork)) {
 const out = {
   fetchedAt: now.toISOString(),
   login: user.login,
-  name: user.name,
-  avatarUrl: user.avatarUrl,
   createdAt: user.createdAt,
   totals: {
-    commits,
-    prs: user.pullRequests.totalCount,
-    issues: user.issues.totalCount,
-    stars: repos.filter((r) => !r.isFork).reduce((s, r) => s + r.stargazerCount, 0),
+    mergedPrs: userData.search.issueCount,
     repos: repos.length,
-    followers: user.followers.totalCount,
   },
   languages: [...langSizes.values()].sort((a, b) => b.size - a.size),
   repos: Object.fromEntries(
     repos.map((r) => [
       r.name.toLowerCase(),
-      { name: r.name, url: r.url, stars: r.stargazerCount, language: r.primaryLanguage?.name ?? null },
+      { name: r.name, language: r.primaryLanguage?.name ?? null, commits: commits.filter((c) => c.repo === r.name).length },
     ]),
   ),
+  commits,
   calendar,
 };
 
@@ -148,14 +171,6 @@ const dataDir = path.join(here, 'data');
 await mkdir(dataDir, { recursive: true });
 await writeFile(path.join(dataDir, 'github.json'), JSON.stringify(out, null, 2));
 
-// The avatar is a fallback for the header when profile/photo.jpg is missing.
-try {
-  const res = await fetch(`${user.avatarUrl}${user.avatarUrl.includes('?') ? '&' : '?'}s=460`);
-  if (res.ok) await writeFile(path.join(dataDir, 'avatar.png'), Buffer.from(await res.arrayBuffer()));
-} catch (err) {
-  console.log(`fetch: could not download the avatar (${err.message})`);
-}
-
 console.log(
-  `fetch: saved ${calendar.length} days, ${repos.length} repos, ${out.languages.length} languages for ${login}`,
+  `fetch: saved ${calendar.length} days, ${repos.length} repos, ${commits.length} commits, ${out.languages.length} languages for ${login}`,
 );

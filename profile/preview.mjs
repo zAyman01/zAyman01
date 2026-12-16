@@ -31,7 +31,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profile cards preview</title>
-<meta name="claude:search" content="A preview of animated SVG cards for a GitHub profile README, shown side by side in light and dark mode at the README width. Cards are built from small squares like a contribution graph and loop through a build animation.">
+<meta name="claude:search" content="A preview of animated SVG cards for a GitHub profile README, shown side by side in light and dark mode at the README width. Cards are built from small squares like a contribution graph.">
 <style>
   body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: #888; }
   header { padding: 16px 24px; background: #1f2328; color: #fff; }
@@ -50,7 +50,7 @@ const html = `<!DOCTYPE html>
 <body>
 <header>
   <strong>Profile cards preview</strong>
-  <p>Each column is 830px wide, like the README box on a GitHub profile. Cards loop every 10 to 14 seconds.</p>
+  <p>Each column is 830px wide, like the README box on a GitHub profile.</p>
 </header>
 <main>${column('light')}${column('dark')}
 </main>

@@ -3,15 +3,42 @@
   "name": "MAHMOUD",
   "role": "Full-stack developer and junior penetration tester",
   "location": "Aswan, Egypt",
-  "photo": "profile/photo.jpg",
-
+  "timeZone": "Africa/Cairo",
+  "portrait": "profile/portrait.png",
   "about": [
-    { "message": "build MCP Checkpoint, a security gateway for AI agent tool calls", "date": "today" },
-    { "message": "learn Rust by shipping ODM, an open download manager", "date": "this week" },
-    { "message": "ship the new IEEE Aswan branch site with ticketing and certificates", "date": "last month" },
-    { "message": "start building for the web, then learn to break it", "date": "2024" }
+    { "key": "now", "text": "MCP Checkpoint, a security gateway for AI agent tool calls" },
+    { "key": "shipped", "text": "ODM 0.1.0, a download manager in Rust for Windows, Linux and macOS" },
+    { "key": "team", "text": "IEEE Aswan Student Branch website, with ticketing and certificates" },
+    { "key": "learning", "text": "Web penetration testing" },
+    { "key": "open to", "text": "Freelance projects and developer roles" }
   ],
-
+  "projects": [
+    {
+      "name": "masroof",
+      "description": "Voice-first money tracker for salaried employees in Egypt. You speak, AI drafts the entry, plain code does the math."
+    },
+    {
+      "name": "odm",
+      "description": "Download manager: segmented HTTP, BitTorrent, HLS/DASH and yt-dlp. Interrupted HTTP downloads resume from SQLite."
+    },
+    { "name": "talla", "description": "Storefront for clothing stores in MENA. Shoppers dress a 3D mannequin and order the whole outfit." },
+    { "name": "Gridly", "description": "Project management with board, table, calendar and timeline views, plus task dependencies." },
+    {
+      "name": "FraudDetectionProject",
+      "description": "Five models compared on the IEEE-CIS transactions dataset, where about 3.5% of rows are fraud."
+    },
+    {
+      "name": "vuln-project",
+      "description": "A Node and React app that is broken on purpose: SQL injection, XSS, path traversal and more. For testing scanners."
+    }
+  ],
+  "demos": [
+    { "label": "Masroof", "note": "Voice money tracker", "icon": "globe", "url": "https://masroof-ai.vercel.app" },
+    { "label": "Gridly", "note": "Project boards", "icon": "globe", "url": "https://gridly-zeta.vercel.app" },
+    { "label": "BookHouse", "note": "E-book marketplace", "icon": "globe", "url": "https://book-house-nine.vercel.app" },
+    { "label": "Soundline", "note": "Marketing site", "icon": "globe", "url": "https://soundline-sigma.vercel.app" }
+  ],
+  "excludeLanguages": ["Jupyter Notebook"],
   "stack": [
     { "name": "TypeScript", "icon": "typescript" },
     { "name": "JavaScript", "icon": "javascript" },
@@ -30,55 +57,25 @@
     { "name": "Linux", "icon": "linux" },
     { "name": "Burp Suite", "icon": "burpsuite" }
   ],
-
-  "projects": [
-    {
-      "name": "odm",
-      "url": "https://github.com/zAyman01/odm",
-      "description": "Open Download Manager: segmented HTTP, BitTorrent, HLS/DASH and yt-dlp, with resume on SQLite.",
-      "language": "Rust",
-      "tags": ["cli", "networking", "downloads"]
-    },
-    {
-      "name": "talla",
-      "url": "https://github.com/zAyman01/talla",
-      "description": "Storefront for MENA clothing stores that shows garments on a 3D mannequin so buyers build whole outfits.",
-      "language": "TypeScript",
-      "tags": ["nextjs", "3d", "ecommerce"]
-    },
-    {
-      "name": "Gridly",
-      "url": "https://github.com/zAyman01/Gridly",
-      "description": "Project management with Board, Table, Calendar and Timeline views, task dependencies and AI-assisted steps.",
-      "language": "JavaScript",
-      "tags": ["react", "express", "productivity"]
-    },
-    {
-      "name": "soundline",
-      "url": "https://github.com/zAyman01/soundline",
-      "description": "Marketing site for a fictional B2B product, built as a design-system and scroll-storytelling exercise.",
-      "language": "TypeScript",
-      "tags": ["nextjs", "design-system", "tailwind"]
-    }
-  ],
-
   "links": [
-    { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/YOUR_HANDLE" },
-    { "label": "GitHub", "icon": "github", "url": "https://github.com/zAyman01" },
-    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/mahmoud-ayman-ez" },
-    { "label": "Email", "icon": "mail", "url": "mailto:you@example.com" }
+    { "label": "Website", "note": "mahmoudayman.dev", "icon": "globe", "url": "https://mahmoudayman.dev" },
+    { "label": "LinkedIn", "note": "mahmoud-ayman-ez", "icon": "linkedin", "url": "https://www.linkedin.com/in/mahmoud-ayman-ez" },
+    { "label": "Instagram", "note": "@mayman.exe", "icon": "instagram", "url": "https://www.instagram.com/mayman.exe/" }
   ],
-
   "theme": {
     "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
       "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
     },
     "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
       "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
     }
-  },
-
-  "loopSeconds": 12
+  }
 }
