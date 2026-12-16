@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="1,839 contributions in the last year. Contributions: 2,113 (since Oct 2024). Current streak: 4 days (Dec 13 - Dec 16). Longest streak: 13 days (Nov 6 - Nov 18). Best day: 56 (Oct 30, 2026). Merged PRs: 14 (public repos). Public repos: 27 (on this account). The longest streak is outlined."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="1,840 contributions in the last year. Contributions: 2,114 (since Oct 2024). Current streak: 4 days (Dec 13 - Dec 16). Longest streak: 13 days (Nov 6 - Nov 18). Best day: 56 (Oct 30, 2026). Merged PRs: 14 (public repos). Public repos: 27 (on this account). The longest streak is outlined."></picture>
 </p>
 
 <p align="center">
@@ -48,12 +48,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/rhythm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/rhythm-light.svg"><img src="profile/cards/rhythm-light.svg" width="49%" alt="When I commit, Africa/Cairo time. Commits: 416. Busiest hour: 21:00. Busiest day: Thu."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/rhythm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/rhythm-light.svg"><img src="profile/cards/rhythm-light.svg" width="49%" alt="When I commit, Africa/Cairo time. Commits: 417. Busiest hour: 21:00. Busiest day: Thu."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="TypeScript 53%, Rust 15%, JavaScript 9%, CSS 9%, Java 9%, Other 5%. By bytes in public repos, Jupyter notebooks left out."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/timeline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/timeline-light.svg"><img src="profile/cards/timeline-light.svg" width="100%" alt="My commits by main repository language since Feb 2025: Rust 136, TypeScript 119, HTML 55, JavaScript 38, Java 32, Jupyter Notebook 24, CSS 6, C++ 3."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/timeline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/timeline-light.svg"><img src="profile/cards/timeline-light.svg" width="100%" alt="My commits by main repository language since Feb 2025: Rust 136, TypeScript 119, HTML 55, JavaScript 39, Java 32, Jupyter Notebook 24, CSS 6, C++ 3."></picture>
 </p>
 
 <p align="center">
