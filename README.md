@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="Contributions: 2,239 (since Oct 2024). Current streak: 1 day (Dec 22 - Dec 22). Longest streak: 14 days (Nov 28 - Dec 11). Best day: 56 (Oct 30, 2026). Merged PRs: 35 (public repos). Public repos: 29 (on this account). Per month: Oct 2024 1, Nov 2024 0, Dec 2024 0, Jan 2025 0, Feb 2025 10, Mar 2025 19, Apr 2025 51, May 2025 26, Jun 2025 0, Jul 2025 5, Aug 2025 2, Sep 2025 0, Oct 2025 65, Nov 2025 83, Dec 2025 31, Jan 2026 22, Feb 2026 19, Mar 2026 20, Apr 2026 67, May 2026 94, Jun 2026 73, Jul 2026 269, Aug 2026 204, Sep 2026 206, Oct 2026 210, Nov 2026 393, Dec 2026 369."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="Contributions: 2,239 (since Oct 2024). Current streak: 0 days (none right now). Longest streak: 14 days (Nov 28 - Dec 11). Best day: 56 (Oct 30, 2026). Merged PRs: 35 (public repos). Public repos: 29 (on this account). Per month: Oct 2024 1, Nov 2024 0, Dec 2024 0, Jan 2025 0, Feb 2025 10, Mar 2025 19, Apr 2025 51, May 2025 26, Jun 2025 0, Jul 2025 5, Aug 2025 2, Sep 2025 0, Oct 2025 65, Nov 2025 83, Dec 2025 31, Jan 2026 22, Feb 2026 19, Mar 2026 20, Apr 2026 67, May 2026 94, Jun 2026 73, Jul 2026 269, Aug 2026 204, Sep 2026 206, Oct 2026 210, Nov 2026 393, Dec 2026 369."></picture>
 </p>
 
 <p align="center">
@@ -111,7 +111,7 @@ MD5 is fast, which is exactly what someone guessing passwords wants. scrypt is s
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/rhythm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/rhythm-light.svg"><img src="profile/cards/rhythm-light.svg" width="49%" alt="When I commit, Africa/Cairo time. Commits: 488. Busiest hour: 21:00. Busiest day: Wed."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="TypeScript 54%, Rust 12%, Java 12%, JavaScript 8%, CSS 7%, Other 7%. By bytes in public repos, Jupyter notebooks left out."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="TypeScript 55%, Rust 12%, Java 11%, JavaScript 8%, CSS 7%, Other 7%. By bytes in public repos, Jupyter notebooks left out."></picture>
 </p>
 
 <p align="center">
