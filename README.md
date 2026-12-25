@@ -111,7 +111,7 @@ MD5 is fast, which is exactly what someone guessing passwords wants. scrypt is s
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/rhythm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/rhythm-light.svg"><img src="profile/cards/rhythm-light.svg" width="49%" alt="When I commit, Africa/Cairo time. Commits: 488. Busiest hour: 21:00. Busiest day: Wed."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="TypeScript 55%, Rust 12%, Java 11%, JavaScript 8%, CSS 7%, Other 7%. By bytes in public repos, Jupyter notebooks left out."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="TypeScript 56%, Rust 11%, Java 11%, JavaScript 8%, CSS 7%, Other 7%. By bytes in public repos, Jupyter notebooks left out."></picture>
 </p>
 
 <p align="center">
